@@ -1,0 +1,323 @@
+
+/* Главный контейнер */
+
+.app {
+    max-width: 680px;
+    margin: 50px auto;
+    padding: 32px;
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.app h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 28px;
+    color: #263248;
+}
+
+/* Форма добавления */
+
+.todo-form-wrapper {
+    margin-bottom: 22px;
+}
+
+.todo-form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.todo-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dce1e9;
+    border-radius: 8px;
+    outline: none;
+}
+
+.todo-input:focus,
+.todo-search-input:focus,
+.todo-edit-input:focus {
+    border-color: var(--accent);
+}
+
+.todo-input.is-invalid,
+.todo-edit-input.is-invalid {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.todo-form-row button {
+    padding: 12px 18px;
+    color: white;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+}
+
+.todo-form-row button:hover:not(:disabled) {
+    background: #3e619f;
+}
+
+/* Счётчик и ошибка формы */
+
+.todo-form-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 22px;
+    margin-top: 6px;
+    font-size: 0.82rem;
+}
+
+.form-error {
+    margin: 0;
+    color: var(--danger);
+    font-weight: 500;
+}
+
+.char-counter {
+    margin-left: auto;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.char-counter.is-near {
+    color: #b45309;
+    font-weight: 600;
+}
+
+.char-counter.is-over {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+/* Поиск */
+
+.todo-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.todo-search-field {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+}
+
+.todo-search-input {
+    width: 100%;
+    padding: 12px;
+    padding-right: 90px;
+    border: 1px solid #dce1e9;
+    border-radius: 8px;
+    outline: none;
+}
+
+.search-status {
+    position: absolute;
+    right: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.clear-search-button {
+    padding: 12px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #eef1f6;
+    color: #526078;
+}
+
+.clear-search-button:hover {
+    background: #dfe5ef;
+}
+
+/* Фильтры */
+
+.todo-filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.todo-filters button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #eef1f6;
+    color: #526078;
+}
+
+.todo-filters button:hover {
+    background: #dfe5ef;
+}
+
+.todo-filters button.active {
+    background: var(--accent);
+    color: white;
+}
+
+/* Список задач */
+
+.todo-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Отдельная задача */
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.todo-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+}
+
+.todo-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.todo-item input[type="checkbox"]:checked + .todo-text {
+    text-decoration: line-through;
+    color: #9aa3b2;
+}
+
+/* Редактирование задачи */
+
+.todo-edit-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.todo-edit-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+}
+
+.todo-edit-area .form-error {
+    margin-top: 5px;
+    font-size: 0.8rem;
+}
+
+.edit-button,
+.save-button,
+.cancel-button,
+.delete-button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.edit-button {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.edit-button:hover {
+    background: #dce6f8;
+}
+
+.save-button {
+    background: #e4f4e8;
+    color: #287c42;
+}
+
+.cancel-button {
+    background: #eef1f6;
+    color: #526078;
+}
+
+.delete-button {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.delete-button:hover {
+    background: #f7dada;
+}
+
+/* Пустой список и ошибки поиска */
+
+.empty-state {
+    padding: 24px 12px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.error-state {
+    color: var(--danger);
+}
+
+/* Счётчик задач */
+
+.task-counter {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Адаптация для мобильных устройств */
+
+@media (max-width: 560px) {
+    .app {
+        margin: 16px 10px;
+        padding: 20px;
+    }
+
+    .todo-search {
+        flex-wrap: wrap;
+    }
+
+    .todo-search-field {
+        flex-basis: 100%;
+    }
+
+    .todo-form-meta {
+        align-items: flex-start;
+    }
+
+    .todo-item {
+        flex-wrap: wrap;
+    }
+
+    .todo-edit-area,
+    .todo-text {
+        flex-basis: calc(100% - 35px);
+    }
+
+    .todo-filters {
+        flex-wrap: wrap;
+    }
+}
